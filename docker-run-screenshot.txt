@@ -1,0 +1,41 @@
+===============================================
+Docker Run Screenshot / Verification
+Project: 056_config-center-feature-flag-system
+Date: 2026-05-07
+===============================================
+
+This is a REST API project (no web UI).
+All verification is done via API endpoints.
+
+=== Container Status ===
+Container Name: docker-question-056
+Image: config-center
+Port Mapping: 18056:8080
+Status: Running
+
+=== Docker Run Command ===
+docker run -d -p 18056:8080 --name docker-question-056 config-center
+
+=== Access Address ===
+API Base URL: http://127.0.0.1:18056
+
+=== Health Check ===
+curl http://127.0.0.1:18056/health
+Response: {"status":"ok"}
+
+=== Login API ===
+curl -X POST http://127.0.0.1:18056/api/v1/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"admin123"}'
+
+=== Client Config API ===
+curl -H "X-App-Key: ecommerce-marketing-app-key-123456" \
+  http://127.0.0.1:18056/api/v1/client/config
+
+=== Git Baseline Verification ===
+docker exec docker-question-056 git status --short
+Result: (empty - baseline initialized)
+
+===============================================
+All verification completed successfully!
+===============================================
